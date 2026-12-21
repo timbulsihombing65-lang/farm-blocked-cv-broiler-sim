@@ -1,0 +1,93 @@
+TABLE 1 (ICC 0.5, R2 mean/std)
+       r2 Random 5-fold        r2 Farm-blocked 5-fold        r2 LORO        r2 Truth: new farms        r2 Truth: new regions       
+                  mean    std                   mean    std    mean    std                mean    std                  mean    std
+model                                                                                                                             
+OLS              0.528  0.091                  0.492  0.106   0.426  0.142               0.510  0.052                 0.487  0.075
+RF               0.518  0.073                  0.464  0.085   0.403  0.108               0.479  0.045                 0.454  0.064
+GBM              0.555  0.082                  0.416  0.109   0.359  0.126               0.443  0.058                 0.413  0.070
+SVR              0.439  0.092                  0.381  0.103   0.314  0.143               0.383  0.074                 0.363  0.090
+MLP              0.223  0.164                  0.118  0.210   0.057  0.234               0.129  0.145                 0.110  0.159
+
+TABLE 2 (optimism R2 by ICC)
+       opt_r2 Random 5-fold                             opt_r2 Farm-blocked 5-fold                             opt_r2 LORO                            
+model                  GBM    MLP    OLS     RF    SVR                        GBM    MLP    OLS     RF    SVR         GBM    MLP    OLS     RF    SVR
+icc                                                                                                                                                  
+0.00                 0.014  0.039 -0.011 -0.002 -0.013                     -0.031 -0.017 -0.019 -0.016 -0.030      -0.017 -0.010 -0.025 -0.021 -0.038
+0.25                 0.058  0.085  0.008  0.019  0.022                     -0.019  0.013 -0.015 -0.010 -0.015      -0.047 -0.042 -0.050 -0.045 -0.052
+0.50                 0.112  0.094  0.018  0.039  0.056                     -0.027 -0.010 -0.019 -0.015 -0.003      -0.055 -0.054 -0.062 -0.051 -0.049
+0.75                 0.202  0.112  0.024  0.066  0.088                     -0.002  0.002 -0.036 -0.021 -0.006      -0.023 -0.007 -0.043 -0.027 -0.013
+
+TABLE 3 (selection)
+                                        correct  regret  false_pass  cv_r2_best  true_r2_best
+farms cycles icc  scheme                                                                    
+25    8      0.50 Farm-blocked 5-fold     0.54   0.030        0.08       0.481         0.482
+                  LORO                    0.48   0.032        0.06       0.457         0.424
+                  Random 5-fold           0.16   0.066        0.74       0.632         0.446
+50    4      0.00 Farm-blocked 5-fold     0.72   0.006        0.10       0.516         0.523
+                  LORO                    0.58   0.016        0.08       0.461         0.461
+                  Random 5-fold           0.70   0.013        0.14       0.523         0.516
+             0.25 Farm-blocked 5-fold     0.78   0.010        0.14       0.515         0.516
+                  LORO                    0.62   0.021        0.12       0.462         0.477
+                  Random 5-fold           0.62   0.029        0.24       0.543         0.496
+             0.50 Farm-blocked 5-fold     0.64   0.015        0.16       0.505         0.497
+                  LORO                    0.48   0.027        0.10       0.448         0.464
+                  Random 5-fold           0.28   0.049        0.42       0.566         0.463
+             0.75 Farm-blocked 5-fold     0.54   0.028        0.10       0.493         0.488
+                  LORO                    0.54   0.024        0.04       0.456         0.458
+                  Random 5-fold           0.04   0.088        0.72       0.628         0.428
+100   2      0.50 Farm-blocked 5-fold     0.74   0.011        0.02       0.505         0.522
+                  LORO                    0.64   0.019        0.00       0.454         0.470
+                  Random 5-fold           0.66   0.020        0.12       0.523         0.513
+
+TABLE 3b (selected models)
+ selected                               GBM  OLS  RF  SVR
+farms cycles icc  scheme                                
+25    8      0.50 Farm-blocked 5-fold    3   32  15    0
+                  LORO                   4   30  14    2
+                  Random 5-fold         42    7   1    0
+50    4      0.00 Farm-blocked 5-fold    0   41   9    0
+                  LORO                   2   33  14    1
+                  Random 5-fold          4   37   9    0
+             0.25 Farm-blocked 5-fold    2   38  10    0
+                  LORO                   4   36   8    2
+                  Random 5-fold         14   32   4    0
+             0.50 Farm-blocked 5-fold    2   37  11    0
+                  LORO                   4   32  12    2
+                  Random 5-fold         30   18   2    0
+             0.75 Farm-blocked 5-fold    5   30  14    1
+                  LORO                   7   33  10    0
+                  Random 5-fold         47    3   0    0
+100   2      0.50 Farm-blocked 5-fold    2   42   6    0
+                  LORO                   3   36  10    1
+                  Random 5-fold          9   37   4    0
+
+TABLE 4 (design, ICC 0.5)
+               opt_r2 Random 5-fold  opt_r2 Farm-blocked 5-fold  opt_r2 LORO
+farms cycles                                                               
+25    8                      0.132                      -0.039       -0.017
+50    4                      0.064                      -0.015       -0.054
+100   2                      0.015                      -0.023       -0.023
+
+RMSE optimism % (main design)
+             opt_rmse% Random 5-fold  opt_rmse% Farm-blocked 5-fold  opt_rmse% LORO
+icc  model                                                                        
+0.00 GBM                       -2.7                            1.2             1.9
+     MLP                       -3.7                           -0.5             0.6
+     OLS                       -0.2                            0.5             3.0
+     RF                        -1.1                            0.2             2.7
+     SVR                       -0.5                            0.9             3.3
+0.25 GBM                       -5.6                            1.4             4.8
+     MLP                       -5.2                           -1.1             3.0
+     OLS                       -1.1                            1.1             5.7
+     RF                        -2.1                            0.7             5.2
+     SVR                       -2.1                            0.9             4.9
+0.50 GBM                      -12.2                            0.5             1.9
+     MLP                       -7.3                           -1.4             0.2
+     OLS                       -3.7                           -0.1             3.3
+     RF                        -5.4                           -0.3             2.2
+     SVR                       -6.2                           -1.4             1.3
+0.75 GBM                      -19.4                            0.2             2.5
+     MLP                       -6.7                           -0.4             0.9
+     OLS                       -2.5                            3.5             4.8
+     RF                        -6.4                            1.9             3.3
+     SVR                       -7.3                            0.3             1.6

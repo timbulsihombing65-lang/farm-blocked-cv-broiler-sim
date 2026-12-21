@@ -1,0 +1,8 @@
+,r2 Random 5-fold,r2 Random 5-fold,r2 Farm-blocked 5-fold,r2 Farm-blocked 5-fold,r2 LORO,r2 LORO,r2 Truth: new farms,r2 Truth: new farms,r2 Truth: new regions,r2 Truth: new regions
+,mean,std,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,,,
+OLS,0.528,0.091,0.492,0.106,0.426,0.142,0.51,0.052,0.487,0.075
+RF,0.518,0.073,0.464,0.085,0.403,0.108,0.479,0.045,0.454,0.064
+GBM,0.555,0.082,0.416,0.109,0.359,0.126,0.443,0.058,0.413,0.07
+SVR,0.439,0.092,0.381,0.103,0.314,0.143,0.383,0.074,0.363,0.09
+MLP,0.223,0.164,0.118,0.21,0.057,0.234,0.129,0.145,0.11,0.159

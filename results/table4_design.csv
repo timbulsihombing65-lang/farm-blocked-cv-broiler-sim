@@ -1,0 +1,4 @@
+farms,cycles,opt_r2 Random 5-fold,opt_r2 Farm-blocked 5-fold,opt_r2 LORO
+25,8,0.132,-0.039,-0.017
+50,4,0.064,-0.015,-0.054
+100,2,0.015,-0.023,-0.023

@@ -1,0 +1,19 @@
+farms,cycles,icc,scheme,GBM,OLS,RF,SVR
+25,8,0.5,Farm-blocked 5-fold,3,32,15,0
+25,8,0.5,LORO,4,30,14,2
+25,8,0.5,Random 5-fold,42,7,1,0
+50,4,0.0,Farm-blocked 5-fold,0,41,9,0
+50,4,0.0,LORO,2,33,14,1
+50,4,0.0,Random 5-fold,4,37,9,0
+50,4,0.25,Farm-blocked 5-fold,2,38,10,0
+50,4,0.25,LORO,4,36,8,2
+50,4,0.25,Random 5-fold,14,32,4,0
+50,4,0.5,Farm-blocked 5-fold,2,37,11,0
+50,4,0.5,LORO,4,32,12,2
+50,4,0.5,Random 5-fold,30,18,2,0
+50,4,0.75,Farm-blocked 5-fold,5,30,14,1
+50,4,0.75,LORO,7,33,10,0
+50,4,0.75,Random 5-fold,47,3,0,0
+100,2,0.5,Farm-blocked 5-fold,2,42,6,0
+100,2,0.5,LORO,3,36,10,1
+100,2,0.5,Random 5-fold,9,37,4,0
