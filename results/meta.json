@@ -1,0 +1,61 @@
+{
+  "reps": 50,
+  "configs": [
+    [
+      0.0,
+      10,
+      4
+    ],
+    [
+      0.25,
+      10,
+      4
+    ],
+    [
+      0.5,
+      10,
+      4
+    ],
+    [
+      0.75,
+      10,
+      4
+    ],
+    [
+      0.5,
+      20,
+      2
+    ],
+    [
+      0.5,
+      5,
+      8
+    ]
+  ],
+  "regions": {
+    "R1": 28.0,
+    "R2": 28.6,
+    "R3": 28.9,
+    "R4": 28.3,
+    "R5": 29.4
+  },
+  "thi_crit": 27.5,
+  "sd_region": 0.04,
+  "sd_resid_total": 0.08,
+  "features": [
+    "thi",
+    "heat_load",
+    "diurnal_range",
+    "density",
+    "harvest_age",
+    "doc_weight",
+    "strain",
+    "parent_age",
+    "litter_reuse",
+    "season_dry",
+    "closed_house",
+    "capacity",
+    "experience"
+  ],
+  "seconds": 512.9
+}
