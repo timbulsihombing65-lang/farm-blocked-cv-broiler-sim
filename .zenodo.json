@@ -1,0 +1,13 @@
+{
+  "title": "Farm-blocked cross-validation for machine learning on hierarchical livestock production records: simulation code",
+  "upload_type": "software",
+  "description": "Simulation code and results comparing random k-fold, farm-blocked k-fold and leave-one-region-out cross-validation for machine-learning prediction of broiler feed conversion ratio from hierarchical (cycle within farm within region) production records. All data are synthetic.",
+  "creators": [
+    {
+      "name": "Sihombing, Timbul",
+      "affiliation": "Universitas Jenderal Soedirman"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["cross-validation", "data leakage", "hierarchical data", "machine learning", "precision livestock farming", "broiler"]
+}

@@ -1,68 +1,71 @@
-# farm-blocked-cv-broiler-sim
+# Farm-blocked cross-validation for ML on hierarchical livestock records
 
-Simulasi koefisien variasi (CV) bobot badan broiler dalam **Rancangan Acak Kelompok (RAK)**, dengan **farm sebagai blok**. Repo ini dipakai untuk merancang percobaan lapang: berapa farm dan kandang yang diperlukan agar pengaruh suatu perlakuan terhadap keseragaman bobot dapat terdeteksi secara statistik.
+Simulation code for the paper:
 
-## Latar
+> T. Sihombing et al., "Farm-Blocked Cross-Validation for Machine Learning on Hierarchical
+> Livestock Production Records: A Simulation Study for Tropical Broiler Decision Support,"
+> submitted to IDEA HCI 2027.
 
-Keseragaman bobot badan menentukan efisiensi pemotongan dan harga jual broiler. Di lapangan, CV antar-farm sering berbeda jauh karena manajemen, kualitas DOC, dan kondisi kandang. Jika farm tidak diperlakukan sebagai blok, keragaman itu masuk ke galat dan menutupi pengaruh perlakuan. Simulasi ini memisahkan dua sumber keragaman tersebut.
+**All data in this repository are synthetic.** No value comes from a real farm or company.
 
-## Model
+## What it does
 
-Untuk kandang *k* pada farm *j* dengan perlakuan *i*:
+Broiler production records are hierarchical: flock cycles are nested in farms, and farms in
+regions. This code generates synthetic feed conversion ratio (FCR) records with that
+structure and asks how well three cross-validation (CV) schemes estimate the accuracy a
+model will actually have on farms or regions it has never seen:
 
-- Rataan BB: μ<sub>ijk</sub> = μ + τ<sub>i</sub> + β<sub>j</sub> + ε<sub>ijk</sub>
-- CV: CV<sub>ijk</sub> = CV₀ + δ<sub>i</sub> + γ<sub>j</sub> + e<sub>ijk</sub>
-- Bobot ayam individu: BB ~ Normal(μ<sub>ijk</sub>, μ<sub>ijk</sub> × CV<sub>ijk</sub>/100)
+- random 5-fold CV
+- farm-blocked 5-fold CV (all cycles of a farm in the same fold)
+- leave-one-region-out (LORO) CV
 
-dengan τ dan δ sebagai efek perlakuan, β dan γ sebagai efek farm (blok), serta ε dan e sebagai keragaman antar-kandang.
+Five learners are compared: OLS, random forest, gradient boosting, SVR, and MLP.
 
-Analisis per kandang memakai ANOVA RAK:
+### Data-generating process
 
-```
-respons ~ perlakuan + farm
-```
+FCR = g(x) + region effect + farm effect + cycle noise, where g contains a convex response
+to broiler THI above 27.5, finisher heat load, a density × heat interaction, and effects of
+harvest age, chick weight, strain, parent-flock age, and litter reuse. The share of
+unexplained variance due to the farm (ICC) is the main experimental factor. See
+`simulate.py` for every coefficient. The coefficients are illustrative and were not
+estimated from field data.
 
-untuk tiga respons: CV (%), rataan BB (g), dan keseragaman (% ayam dalam ±10% rataan).
+### Experiments
 
-## Cara menjalankan
+| Experiment | Design | Factor |
+|---|---|---|
+| 1 | 5 regions × 10 farms × 4 cycles = 200 cycles | farm ICC = 0, 0.25, 0.50, 0.75 |
+| 2 | ICC = 0.50, 200 cycles | 100 farms × 2, 50 × 4, 25 × 8 cycles |
+
+Each scenario: 50 replicates. True accuracy is measured on 2,000 cycles from 500 new farms
+in the same regions (reference for random and farm-blocked CV) and on 800 cycles from 200
+farms in 10 new regions (reference for LORO).
+
+## How to run
+
+Tested with Python 3.9 on macOS.
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-# satu dataset + ANOVA
-python broiler_cv_sim.py
-
-# dengan analisis daya uji (power) untuk 3–12 farm
-python broiler_cv_sim.py --power --reps 300
+python simulate.py --reps 50 --out results   # about 9 minutes on 10 CPU cores
+python analyze.py                            # tables and figures in results/
 ```
 
-Parameter yang bisa diubah:
+## Outputs (`results/`)
 
-| Opsi | Default | Arti |
-|---|---|---|
-| `--farms` | 6 | jumlah farm (blok) |
-| `--houses` | 2 | kandang per perlakuan per farm |
-| `--birds` | 100 | ayam ditimbang per kandang |
-| `--bw` | 2000 | rataan BB kontrol (g) |
-| `--bw-effect` | 40 | selisih BB perlakuan vs kontrol (g) |
-| `--cv` | 9.0 | CV dasar kontrol (%) |
-| `--cv-effect` | -1.0 | selisih CV perlakuan vs kontrol (poin %) |
-| `--seed` | 2026 | benih acak agar hasil dapat diulang |
-| `--reps` | 200 | ulangan simulasi per titik daya uji |
+| File | Content |
+|---|---|
+| `raw_results.csv` | one row per replicate × learner × scheme (R², RMSE) |
+| `table1_r2_icc05.csv` | mean and SD of R² by learner and scheme, ICC = 0.50 |
+| `table2_optimism_by_icc.csv` | optimism (CV R² − true R²) by ICC |
+| `table3_selection.csv` | selection accuracy, regret, false pass of R² ≥ 0.60 |
+| `table3b_selected_models.csv` | which learner each scheme selected |
+| `table4_design.csv` | optimism by farms × cycles design |
+| `fig1_optimism_icc.*`, `fig2_gbm_scatter.*` | figures in the paper |
+| `summary.txt`, `meta.json` | printed summary and run settings |
 
-Keragaman antar-farm dan antar-kandang diatur di kelas `SimConfig` dalam `broiler_cv_sim.py`.
+## License
 
-## Keluaran (folder `output/`)
-
-- `data_ayam.csv` — bobot setiap ayam
-- `ringkasan_kandang.csv` — rataan, SD, CV, dan keseragaman per kandang
-- `cv_per_farm.png` — sebaran CV per farm dan perlakuan
-- `daya_uji.csv` dan `daya_uji.png` — daya uji menurut jumlah farm (jika `--power`)
-
-## Catatan
-
-Nilai default (BB 2.000 g umur 35 hari, CV 9%, penurunan CV 1 poin) adalah asumsi ilustratif. Ganti dengan data lapang sendiri sebelum hasil daya uji dipakai untuk menentukan ukuran percobaan.
-
-## Penulis
-
-Timbul Sihombing — Program Doktor Ilmu Peternakan, Universitas Jenderal Soedirman
+MIT. See `LICENSE`.
